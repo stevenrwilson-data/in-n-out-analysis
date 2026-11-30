@@ -1,0 +1,2 @@
+seq,run_id,timestamp,date,time,mode,kind,text,source_file,fries,animal_fries,double_double,cheeseburger,hamburger,medium_drink,combo_1,combo_2,combo_3
+568,4,2026-10-07 23:29:53-07:00,2026-10-07,23:29:53,prices,menu_prices,"PRICES — Double-Double $6.35, Cheeseburger $4.40, Hamburger $3.85, Fries $2.40, Animal fries $5.48, Medium drink $2.45, Combo 1 $11.20, Combo 2 $9.25, Combo 3 $8.70",In_n_Out_log_2026-10-08_172811.json,2.4,5.48,6.35,4.4,3.85,2.45,11.2,9.25,8.7

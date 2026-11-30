@@ -1,0 +1,7 @@
+sample,pause_group,episodes,days,blocks,median_pause_seconds,post_advance_q25,post_advance_median,post_advance_q75,fraction_completed_within_10s,fraction_completed_within_20s
+All matched episodes,Up to 30 seconds,67,14,19,14.0,29.5,43.0,63.5,0.029850746268656716,0.05970149253731343
+All matched episodes,Over 30 to 60 seconds,25,11,14,40.0,36.0,45.0,60.0,0.08,0.08
+All matched episodes,Over 60 seconds,10,7,8,105.0,47.75,65.0,108.0,0.0,0.0
+Flagged late taps excluded,Up to 30 seconds,67,14,19,14.0,29.5,43.0,63.5,0.029850746268656716,0.05970149253731343
+Flagged late taps excluded,Over 30 to 60 seconds,24,11,14,39.0,36.75,47.0,62.0,0.041666666666666664,0.041666666666666664
+Flagged late taps excluded,Over 60 seconds,9,7,7,112.0,56.0,69.0,118.0,0.0,0.0

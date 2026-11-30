@@ -11,6 +11,25 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy import optimize, stats
 
+# ---------------------------------------------------------------------------
+# PORTFOLIO CHART THEME — SINGLE SOURCE OF TRUTH
+# Edit srw-charts.mplstyle (next to this script) to change global chart styling.
+# ---------------------------------------------------------------------------
+SRW_THEME_FILE = Path(__file__).resolve().parent / "srw-charts.mplstyle"
+if not SRW_THEME_FILE.is_file():
+    raise FileNotFoundError(f"Portfolio chart theme not found: {SRW_THEME_FILE}")
+plt.style.use(str(SRW_THEME_FILE))
+SRW_FIELD = "#041f2c"
+SRW_PANEL = "#062836"
+SRW_SAND = "#e0d68a"
+SRW_SALMON = "#f7a399"
+SRW_TICK = "#e8c9bf"
+SRW_FRAME = "#3d5560"
+SRW_PALETTE = ["#e0d68a", "#f7a399", "#7cc6b4", "#c4a64a", "#b86c6c", "#6fa8c9"]
+SRW_FONT = "Montserrat"
+SRW_DPI = 200
+
+
 # SECTION INDEX — search for a numbered heading below
 #   0            OUTPUT DIRECTORIES AND GLOBAL PLOT SETTINGS
 #   0.1          Create image and CSV output directories
@@ -207,37 +226,27 @@ IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 CSV_DIR = Path(__file__).resolve().parent / "csv"
 CSV_DIR.mkdir(parents=True, exist_ok=True)
 
-# ------------------------------------------------------------
-# 0.2 GLOBAL PORTFOLIO PLOT SETTINGS
-# ============================================================
 
-brand_colors = [
-    "#08415C",  # blue
-    "#8E443D",  # brick
-    "#511730",  # plum
-    "#E0D68A",  # sand
-    "#F7A399",  # salmon
-    "#041F2C",  # field
-]
+# ---------------------------------------------------------------------------
+# PORTFOLIO CHART THEME — SINGLE SOURCE OF TRUTH
+# Edit srw-charts.mplstyle (next to this script) to change global chart styling.
+# ---------------------------------------------------------------------------
+SRW_THEME_FILE = Path(__file__).resolve().parent / "srw-charts.mplstyle"
+if not SRW_THEME_FILE.is_file():
+    raise FileNotFoundError(f"Portfolio chart theme not found: {SRW_THEME_FILE}")
+plt.style.use(str(SRW_THEME_FILE))
+SRW_FIELD = "#041f2c"
+SRW_PANEL = "#062836"
+SRW_SAND = "#e0d68a"
+SRW_SALMON = "#f7a399"
+SRW_TICK = "#e8c9bf"
+SRW_FRAME = "#3d5560"
+SRW_PALETTE = ["#e0d68a", "#f7a399", "#7cc6b4", "#c4a64a", "#b86c6c", "#6fa8c9"]
+SRW_FONT = "Montserrat"
+SRW_DPI = 200
 
-plt.rcParams.update({
-    "axes.prop_cycle": plt.cycler(color=brand_colors),
-    "font.family": "Montserrat",
-    "font.size": 12,
-    "axes.titlesize": 18,
-    "axes.labelsize": 13,
-    "xtick.labelsize": 11,
-    "ytick.labelsize": 11,
-    "legend.fontsize": 12,
-    "figure.facecolor": "#F4F0E6",
-    "axes.facecolor": "#F4F0E6",
-    "axes.labelcolor": "#041F2C",
-    "xtick.color": "#041F2C",
-    "ytick.color": "#041F2C",
-    "text.color": "#041F2C",
-    "grid.color": "#F7A399",
-    "grid.linewidth": 0.5,
-})
+# Existing project color roles are aliases to the shared theme.
+brand_colors = SRW_PALETTE
 
 # ============================================================
 # 1. LOAD RAW COMBINED JSON
@@ -992,7 +1001,7 @@ fig, ax = plt.subplots(figsize=(14, 7))
 
 ax.scatter(drive_plot['operating_hour'], drive_plot['gap_seconds'], s=24, alpha=0.5)
 
-ax.set_title('Drive-Thru Completion Gaps by Time of Day', fontfamily='Archivo Black')
+ax.set_title('Drive-Thru Completion Gaps by Time of Day', fontfamily=SRW_FONT)
 
 ax.set_xlabel("Operating-Day Time")
 ax.set_ylabel("Seconds Since Previous Drive-Thru Completion")
@@ -1024,7 +1033,7 @@ fig, ax = plt.subplots(figsize=(14, 7))
 
 ax.scatter(counter_plot['operating_hour'], counter_plot['gap_seconds'], s=24, alpha=0.5)
 
-ax.set_title('Counter Completion-Event Gaps by Time of Day', fontfamily='Archivo Black')
+ax.set_title('Counter Completion-Event Gaps by Time of Day', fontfamily=SRW_FONT)
 
 ax.set_xlabel("Operating-Day Time")
 ax.set_ylabel("Seconds Since Previous Counter Completion Event")
@@ -1412,6 +1421,9 @@ fig, ax = plt.subplots(figsize=(14, 7))
 x_positions = list(range(len(hourly_throughput)))
 
 bar_width = 0.38
+# r1: trim empty hours from the hourly charts
+_observed = ((hourly_throughput['drive_minutes'] > 0) | (hourly_throughput['counter_minutes'] > 0)).to_numpy()
+last_observed_x = int(_observed.nonzero()[0].max())
 
 ax.bar(
     [
@@ -1437,15 +1449,16 @@ ax.bar(
     label="Counter"
 )
 
-ax.set_title('Completed Orders per Observed Hour', fontfamily='Archivo Black')
+ax.set_title('Completed Orders per Observed Hour', fontfamily=SRW_FONT)
+ax.set_xlim(-0.6, last_observed_x + 0.6)
 
 ax.set_xlabel('Operating-Day Time')
 
 ax.set_ylabel('Completed Orders per Observed Hour')
 
-ax.set_xticks(x_positions)
+ax.set_xticks(x_positions[:last_observed_x + 1])
 
-ax.set_xticklabels(rate_labels, rotation=45, ha='right')
+ax.set_xticklabels(rate_labels[:last_observed_x + 1], rotation=45, ha='right')
 
 for prefix, offset in [('drive', -bar_width/2), ('counter', bar_width/2)]:
     for position, (_, row) in zip(x_positions, hourly_throughput.iterrows()):
@@ -1510,15 +1523,16 @@ ax.bar(
     label="Counter"
 )
 
-ax.set_title('Observed Minutes by Operating Hour', fontfamily='Archivo Black')
+ax.set_title('Observed Minutes by Operating Hour', fontfamily=SRW_FONT)
+ax.set_xlim(-0.6, last_observed_x + 0.6)
 
 ax.set_xlabel('Operating-Day Time')
 
 ax.set_ylabel('Observed Minutes')
 
-ax.set_xticks(x_positions)
+ax.set_xticks(x_positions[:last_observed_x + 1])
 
-ax.set_xticklabels(rate_labels, rotation=45, ha='right')
+ax.set_xticklabels(rate_labels[:last_observed_x + 1], rotation=45, ha='right')
 
 ax.legend(frameon=False)
 
@@ -1908,7 +1922,7 @@ axes[0].set_ylabel("Proportion of Gaps Longer Than x")
 
 fig.suptitle(
     "Observed Completion Gaps vs. Exponential Reference",
-    fontfamily="Archivo Black",
+    fontfamily=SRW_FONT,
     fontsize=18
 )
 
@@ -2249,7 +2263,7 @@ for row_id, (sample_name, (series, upper_limit)) in enumerate(fit_samples.items(
         ax.plot([0, limit], [0, limit], linestyle='--')
         ax.set_xlim(0, expected.max()*1.05)
         ks_distance = stats.kstest(values, lambda x: np.clip(model.cdf(x)/normalization,0,1)).statistic
-        ax.set_title(f'{model_name} Q-Q | n={len(values)}', fontfamily='Archivo Black')
+        ax.set_title(f'{model_name} Q-Q | n={len(values)}', fontfamily=SRW_FONT)
         ax.text(.03,.97, f'shape={shape:.2f} | model mean={model.mean():.1f}s\nKS distance={ks_distance:.3f}',
                 transform=ax.transAxes, va='top', fontsize=10)
         ax.set_xlabel('Fitted Model Quantile (Seconds)')
@@ -2261,7 +2275,7 @@ for row_id, (sample_name, (series, upper_limit)) in enumerate(fit_samples.items(
             'KS_distance': ks_distance, 'AIC': aic,
             'zero_times_omitted': zero_count,
         })
-    axes[row_id, 0].set_title(sample_name, fontfamily='Archivo Black')
+    axes[row_id, 0].set_title(sample_name, fontfamily=SRW_FONT)
     axes[row_id, 0].set_xlabel('Seconds')
     axes[row_id, 0].set_ylabel('Proportion Longer Than x')
     axes[row_id, 0].legend(frameon=False)
@@ -2424,7 +2438,7 @@ for row, (channel, title) in enumerate([
     ax = axes[row, 0]
     ax.scatter(pairs['previous_gap'], pairs['gap_seconds'], s=16, alpha=0.35)
     ax.set(xlabel='Previous gap (seconds)', ylabel='Next gap (seconds)')
-    ax.set_title(f'{title}: consecutive gaps', fontfamily='Archivo Black')
+    ax.set_title(f'{title}: consecutive gaps', fontfamily=SRW_FONT)
     ax.text(0.03, 0.97, f'n = {len(pairs):,} neighboring pairs', transform=ax.transAxes, va='top')
     ax.grid(alpha=0.3)
     ax = axes[row, 1]
@@ -2439,7 +2453,7 @@ for row, (channel, title) in enumerate([
     ax.axhline(0, linestyle=':', linewidth=1)
     ax.set(xlabel='Lag (number of gaps)', ylabel='Gap correlation',
            xticks=range(1, 11), ylim=(-1, 1))
-    ax.set_title(f'{title}: sequence dependence', fontfamily='Archivo Black')
+    ax.set_title(f'{title}: sequence dependence', fontfamily=SRW_FONT)
     ax.legend()
     ax.grid(alpha=0.3)
 fig.text(0.5, 0.015,
@@ -2580,7 +2594,7 @@ for outcome, label in [(False, 'No recorded pause onset'),
                      where='post', label=f'{label} (n={len(values)})')
 axes[0].set(xlabel='Mean of preceding 3 gaps / block median gap',
             ylabel='Fraction at or below this value', ylim=(0, 1))
-axes[0].set_title('Completion pace before advance pauses', fontfamily='Archivo Black')
+axes[0].set_title('Completion pace before advance pauses', fontfamily=SRW_FONT)
 axes[0].legend()
 axes[0].grid(alpha=0.3)
 x = burst_summary['speed_group'].to_numpy()
@@ -2593,7 +2607,7 @@ for record in burst_summary.itertuples():
 axes[1].set(xlabel='Preceding pace: fastest group → slowest group',
             ylabel='Next interval with recorded pause onset (%)', xticks=x)
 axes[1].set_ylim(bottom=0)
-axes[1].set_title('Do pauses follow faster completions?', fontfamily='Archivo Black')
+axes[1].set_title('Do pauses follow faster completions?', fontfamily=SRW_FONT)
 axes[1].grid(alpha=0.3)
 fig.text(0.5, 0.015, 'Intervals: pointwise 95% whole-operating-day bootstrap. '
          'Only blocks with movement monitoring are included.', ha='center', fontsize=10)
@@ -2705,13 +2719,15 @@ for threshold, bursts in counter_burst_samples.items():
 fig, axes = plt.subplots(1, 2, figsize=(14, 6))
 axes[0].bar(announcement_summary['orders_in_announcement'], announcement_summary['announcements'])
 axes[0].set(xlabel='Corrected orders in one announcement', ylabel='Announcement count')
-axes[0].set_title('Orders announced together', fontfamily='Archivo Black')
+axes[0].set_title('Orders Announced Together', fontfamily=SRW_FONT)
+axes[0].set_xticks(announcement_summary['orders_in_announcement'])
 for threshold, bursts in counter_burst_samples.items():
     size_counts = bursts['orders'].value_counts().sort_index()
     axes[1].plot(size_counts.index, size_counts / len(bursts), marker='o',
                  label=f'{threshold}-second maximum span')
 axes[1].set(xlabel='Corrected orders in burst group', ylabel='Fraction of burst groups')
-axes[1].set_title('Counter burst-size distributions', fontfamily='Archivo Black')
+axes[1].set_title('Counter Burst-Size Distributions', fontfamily=SRW_FONT)
+axes[1].xaxis.set_major_locator(plt.MaxNLocator(integer=True))
 axes[1].legend()
 for ax in axes:
     ax.grid(axis='y', alpha=0.3)
@@ -2740,11 +2756,11 @@ for label in ('1 order', '2 orders', '3+ orders'):
                      where='post', label=f'{label} (n={len(values)})')
 axes[0].set(xlabel='Quiet gap before burst (seconds)',
             ylabel='Fraction at or below this gap', ylim=(0, 1))
-axes[0].set_title('Quiet gaps before counter bursts', fontfamily='Archivo Black')
+axes[0].set_title('Quiet gaps before counter bursts', fontfamily=SRW_FONT)
 axes[0].legend()
 axes[1].scatter(known_gaps['preceding_quiet_seconds'], known_gaps['orders'], alpha=0.35, s=22)
 axes[1].set(xlabel='Quiet gap before burst (seconds)', ylabel='Orders in burst')
-axes[1].set_title('Does a longer gap precede more orders?', fontfamily='Archivo Black')
+axes[1].set_title('Does a longer gap precede more orders?', fontfamily=SRW_FONT)
 for ax in axes:
     ax.grid(alpha=0.3)
 fig.text(0.5, 0.015, '10-second maximum burst span. '
@@ -3079,7 +3095,7 @@ for ax, lag_band in zip(axes, ['0-5 min', '5-10 min', '10-15 min']):
         label = 'Empty line' if category == 'empty' else f'Line {category}'
         ax.plot(sizes, survival, marker='o', label=f'{label} (n={len(group)})')
     ax.set(xlabel='At least this many orders in burst', xticks=sizes, ylim=(0, 1.05))
-    ax.set_title(f'{lag_band} after line note', fontfamily='Archivo Black')
+    ax.set_title(f'{lag_band} after line note', fontfamily=SRW_FONT)
     ax.grid(alpha=0.3)
     ax.legend(fontsize=9)
 axes[0].set_ylabel('Fraction of burst groups')
@@ -3254,10 +3270,10 @@ for condition in condition_order:
         line, = ax.plot(range(4), table[value_column], marker='o', label=condition)
         ax.fill_between(range(4), table[low_column], table[high_column],
                         color=line.get_color(), alpha=0.12)
-axes[0].set_title('Counter output after line observations', fontfamily='Archivo Black')
+axes[0].set_title('Counter output after line observations', fontfamily=SRW_FONT)
 axes[0].set_ylabel('Orders per observed hour')
 axes[0].set_ylim(bottom=0)
-axes[1].set_title('Change from preceding output rate', fontfamily='Archivo Black')
+axes[1].set_title('Change from preceding output rate', fontfamily=SRW_FONT)
 axes[1].set_ylabel('Change in orders per observed hour')
 axes[1].axhline(0, linestyle=':', linewidth=1)
 for ax in axes:
@@ -3382,7 +3398,7 @@ ax.fill_between(table['threshold_seconds'], table['reference_lower_95']*100,
 ax.set(xlabel='Gap threshold (seconds)', ylabel='Adjacent gaps at or below threshold (%)',
        xticks=[5, 10, 15])
 ax.set_ylim(bottom=0)
-ax.set_title('How closely spaced are counter announcements?', fontfamily='Archivo Black')
+ax.set_title('How closely spaced are counter announcements?', fontfamily=SRW_FONT)
 ax.legend()
 ax.grid(alpha=0.3)
 fig.tight_layout()
@@ -3585,7 +3601,7 @@ for ax, mode, title, color in zip(
             ax.annotate(f'{row.observed_days}d' + ('*' if row.preliminary else ''),
                         (x, row.orders_per_hour), xytext=(0,7),
                         textcoords='offset points', ha='center', fontsize=9)
-    ax.set_title(f'{title}: Hourly Output for Daily Projections', fontfamily='Archivo Black')
+    ax.set_title(f'{title}: Hourly Output for Daily Projections', fontfamily=SRW_FONT)
     ax.set_ylabel('Completed Orders per Observed Hour')
     ax.set_ylim(bottom=0)
     ax.grid(axis='y', alpha=.3)
@@ -3912,7 +3928,7 @@ for ax, mode, title, color in zip(
             label = 'No data' if row.observed_days == 0 else 'Only 1 day'
             ax.text(row.operating_hour+.5, .03, label, transform=ax.get_xaxis_transform(),
                     rotation=90, ha='center', fontsize=8)
-    ax.set_title(f'{title}: Day Influence', fontfamily='Archivo Black')
+    ax.set_title(f'{title}: Day Influence', fontfamily=SRW_FONT)
     ax.set(xlabel='Hour Beginning', ylabel='Orders per Observed Hour')
     ax.set_xticks(np.arange(10,26)+.5, operating_labels[:-1], rotation=90)
     ax.set_ylim(bottom=0)
@@ -3922,7 +3938,7 @@ for label, frame in [('All matched episodes', pause_completion_matches),
                          ~pause_completion_matches['late_up_flag']])]:
     values = frame['up_to_completion_seconds']
     draw_gap_survival(axes[2], values.loc[values.gt(0)], f'{label} (n={values.gt(0).sum()})')
-axes[2].set_title('Post-Advance Timing Sensitivity', fontfamily='Archivo Black')
+axes[2].set_title('Post-Advance Timing Sensitivity', fontfamily=SRW_FONT)
 axes[2].set(xlabel='Seconds After Advancing', ylabel='Proportion Longer Than x')
 axes[2].legend(frameon=False, fontsize=9)
 for ax in axes:
@@ -4053,13 +4069,13 @@ for ax,(sample_name,sample) in zip(axes[:2],pause_length_samples.items()):
         draw_gap_survival(ax,group['up_to_completion_seconds'],
                           f'{group_name} (n={len(group)})')
     ax.set_title('All Matched Episodes' if sample_name=='All matched episodes'
-                 else 'Flagged Late Taps Excluded',fontfamily='Archivo Black')
+                 else 'Flagged Late Taps Excluded',fontfamily=SRW_FONT)
     ax.set(xlabel='Seconds After Advancing',ylabel='Proportion Longer Than x',ylim=(0,1))
     ax.legend(frameon=False,fontsize=9)
 for label,sample in pause_length_samples.items():
     axes[2].scatter(sample['pause_seconds'],sample['up_to_completion_seconds'],
                     label=label,s=28,alpha=.45)
-axes[2].set_title('Pause vs Post-Advance Time',fontfamily='Archivo Black')
+axes[2].set_title('Pause vs Post-Advance Time',fontfamily=SRW_FONT)
 axes[2].set(xlabel='Recorded Advance Pause (Seconds)',ylabel='Seconds After Advancing')
 axes[2].legend(frameon=False,fontsize=9)
 for ax in axes:

@@ -1,0 +1,4 @@
+maximum_span_seconds,burst_groups,groups_with_2plus_orders,groups_with_3plus_orders,fraction_orders_in_2plus_groups,groups_with_multiple_announcements,corrected_orders
+5,1305,270,54,0.3692870201096892,26,1641.0
+10,1260,304,63,0.4174283973187081,71,1641.0
+15,1228,325,72,0.44972577696526506,102,1641.0

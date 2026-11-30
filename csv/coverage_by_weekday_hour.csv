@@ -1,0 +1,148 @@
+period,mode,weekday,operating_hour,minutes
+Aug 17 – Sep 6,counter,0,11,16.566666666666666
+Aug 17 – Sep 6,counter,0,12,54.983333333333334
+Aug 17 – Sep 6,counter,0,19,9.866666666666667
+Aug 17 – Sep 6,counter,0,20,20.1
+Aug 17 – Sep 6,counter,0,21,23.316666666666666
+Aug 17 – Sep 6,counter,0,22,46.7
+Aug 17 – Sep 6,counter,1,11,8.533333333333333
+Aug 17 – Sep 6,counter,1,18,12.433333333333334
+Aug 17 – Sep 6,counter,1,19,21.666666666666668
+Aug 17 – Sep 6,counter,1,22,29.366666666666667
+Aug 17 – Sep 6,counter,1,23,42.2
+Aug 17 – Sep 6,counter,2,16,10.7
+Aug 17 – Sep 6,counter,2,17,29.466666666666665
+Aug 17 – Sep 6,counter,2,23,10.816666666666666
+Aug 17 – Sep 6,counter,2,24,11.6
+Aug 17 – Sep 6,counter,3,17,9.716666666666667
+Aug 17 – Sep 6,counter,3,18,11.483333333333333
+Aug 17 – Sep 6,counter,3,21,56.766666666666666
+Aug 17 – Sep 6,counter,3,22,47.150000000000006
+Aug 17 – Sep 6,counter,4,14,12.533333333333333
+Aug 17 – Sep 6,counter,4,19,24.133333333333333
+Aug 17 – Sep 6,counter,4,20,45.733333333333334
+Aug 17 – Sep 6,counter,4,21,18.116666666666667
+Aug 17 – Sep 6,counter,5,12,12.333333333333334
+Aug 17 – Sep 6,counter,5,17,26.7
+Aug 17 – Sep 6,counter,5,18,46.18333333333333
+Aug 17 – Sep 6,counter,5,19,60.0
+Aug 17 – Sep 6,counter,5,20,31.633333333333333
+Aug 17 – Sep 6,counter,5,21,12.2
+Aug 17 – Sep 6,counter,6,11,7.9
+Aug 17 – Sep 6,counter,6,12,60.0
+Aug 17 – Sep 6,counter,6,13,58.18333333333334
+Aug 17 – Sep 6,counter,6,14,9.55
+Aug 17 – Sep 6,counter,6,18,33.983333333333334
+Aug 17 – Sep 6,counter,6,19,84.35000000000001
+Aug 17 – Sep 6,counter,6,20,71.18333333333334
+Aug 17 – Sep 6,counter,6,21,9.5
+Aug 17 – Sep 6,drive_thru,0,10,22.9
+Aug 17 – Sep 6,drive_thru,0,11,40.483333333333334
+Aug 17 – Sep 6,drive_thru,0,13,15.266666666666667
+Aug 17 – Sep 6,drive_thru,0,19,5.116666666666666
+Aug 17 – Sep 6,drive_thru,0,20,74.61666666666666
+Aug 17 – Sep 6,drive_thru,0,21,60.75
+Aug 17 – Sep 6,drive_thru,0,22,45.6
+Aug 17 – Sep 6,drive_thru,1,11,60.983333333333334
+Aug 17 – Sep 6,drive_thru,1,19,41.15
+Aug 17 – Sep 6,drive_thru,1,22,29.683333333333334
+Aug 17 – Sep 6,drive_thru,1,23,53.05
+Aug 17 – Sep 6,drive_thru,2,16,10.9
+Aug 17 – Sep 6,drive_thru,2,17,29.683333333333334
+Aug 17 – Sep 6,drive_thru,2,24,21.466666666666665
+Aug 17 – Sep 6,drive_thru,3,17,9.333333333333334
+Aug 17 – Sep 6,drive_thru,3,18,7.65
+Aug 17 – Sep 6,drive_thru,3,21,56.65
+Aug 17 – Sep 6,drive_thru,3,22,51.2
+Aug 17 – Sep 6,drive_thru,4,13,3.216666666666667
+Aug 17 – Sep 6,drive_thru,4,14,34.61666666666667
+Aug 17 – Sep 6,drive_thru,4,19,8.116666666666667
+Aug 17 – Sep 6,drive_thru,4,20,53.5
+Aug 17 – Sep 6,drive_thru,4,21,18.116666666666667
+Aug 17 – Sep 6,drive_thru,4,22,29.683333333333334
+Aug 17 – Sep 6,drive_thru,4,23,51.96666666666667
+Aug 17 – Sep 6,drive_thru,4,24,22.383333333333333
+Aug 17 – Sep 6,drive_thru,5,10,26.416666666666668
+Aug 17 – Sep 6,drive_thru,5,11,56.083333333333336
+Aug 17 – Sep 6,drive_thru,5,14,14.216666666666667
+Aug 17 – Sep 6,drive_thru,5,15,34.416666666666664
+Aug 17 – Sep 6,drive_thru,5,16,2.6666666666666665
+Aug 17 – Sep 6,drive_thru,5,17,17.316666666666666
+Aug 17 – Sep 6,drive_thru,5,18,45.75
+Aug 17 – Sep 6,drive_thru,5,19,60.0
+Aug 17 – Sep 6,drive_thru,5,20,40.5
+Aug 17 – Sep 6,drive_thru,5,21,71.25
+Aug 17 – Sep 6,drive_thru,6,11,10.65
+Aug 17 – Sep 6,drive_thru,6,12,72.73333333333333
+Aug 17 – Sep 6,drive_thru,6,13,97.19999999999999
+Aug 17 – Sep 6,drive_thru,6,14,41.55
+Aug 17 – Sep 6,drive_thru,6,15,12.916666666666666
+Aug 17 – Sep 6,drive_thru,6,18,35.266666666666666
+Aug 17 – Sep 6,drive_thru,6,19,95.05
+Aug 17 – Sep 6,drive_thru,6,20,29.783333333333335
+Oct 6 – 17,counter,0,14,15.433333333333334
+Oct 6 – 17,counter,0,15,52.96666666666667
+Oct 6 – 17,counter,1,13,28.55
+Oct 6 – 17,counter,1,14,51.85
+Oct 6 – 17,counter,1,16,38.28333333333333
+Oct 6 – 17,counter,1,17,5.366666666666666
+Oct 6 – 17,counter,1,18,16.566666666666666
+Oct 6 – 17,counter,1,23,0.4666666666666667
+Oct 6 – 17,counter,1,24,60.0
+Oct 6 – 17,counter,1,25,0.7
+Oct 6 – 17,counter,2,14,0.8
+Oct 6 – 17,counter,2,15,60.0
+Oct 6 – 17,counter,2,16,60.0
+Oct 6 – 17,counter,2,17,12.966666666666667
+Oct 6 – 17,counter,2,23,29.8
+Oct 6 – 17,counter,2,24,50.93333333333333
+Oct 6 – 17,counter,3,14,15.433333333333334
+Oct 6 – 17,counter,3,15,60.0
+Oct 6 – 17,counter,3,16,60.0
+Oct 6 – 17,counter,3,17,20.133333333333333
+Oct 6 – 17,counter,4,13,17.85
+Oct 6 – 17,counter,4,14,60.0
+Oct 6 – 17,counter,4,15,60.0
+Oct 6 – 17,counter,4,16,28.683333333333334
+Oct 6 – 17,counter,5,13,18.633333333333333
+Oct 6 – 17,counter,5,14,50.733333333333334
+Oct 6 – 17,counter,5,15,57.833333333333336
+Oct 6 – 17,counter,5,16,7.483333333333333
+Oct 6 – 17,counter,5,22,11.316666666666666
+Oct 6 – 17,counter,5,23,38.916666666666664
+Oct 6 – 17,counter,6,12,9.033333333333333
+Oct 6 – 17,counter,6,13,60.0
+Oct 6 – 17,counter,6,14,22.183333333333334
+Oct 6 – 17,drive_thru,0,14,17.266666666666666
+Oct 6 – 17,drive_thru,0,15,51.31666666666666
+Oct 6 – 17,drive_thru,1,13,27.4
+Oct 6 – 17,drive_thru,1,14,53.06666666666667
+Oct 6 – 17,drive_thru,1,16,44.86666666666667
+Oct 6 – 17,drive_thru,1,17,5.566666666666666
+Oct 6 – 17,drive_thru,1,18,16.55
+Oct 6 – 17,drive_thru,1,24,59.68333333333333
+Oct 6 – 17,drive_thru,1,25,0.7
+Oct 6 – 17,drive_thru,2,14,4.416666666666667
+Oct 6 – 17,drive_thru,2,15,60.0
+Oct 6 – 17,drive_thru,2,16,60.0
+Oct 6 – 17,drive_thru,2,17,13.033333333333333
+Oct 6 – 17,drive_thru,2,23,29.183333333333334
+Oct 6 – 17,drive_thru,2,24,37.61666666666667
+Oct 6 – 17,drive_thru,3,14,15.316666666666666
+Oct 6 – 17,drive_thru,3,15,60.0
+Oct 6 – 17,drive_thru,3,16,60.0
+Oct 6 – 17,drive_thru,3,17,24.366666666666667
+Oct 6 – 17,drive_thru,4,13,17.8
+Oct 6 – 17,drive_thru,4,14,60.0
+Oct 6 – 17,drive_thru,4,15,60.0
+Oct 6 – 17,drive_thru,4,16,28.766666666666666
+Oct 6 – 17,drive_thru,5,13,17.816666666666666
+Oct 6 – 17,drive_thru,5,14,49.849999999999994
+Oct 6 – 17,drive_thru,5,15,57.833333333333336
+Oct 6 – 17,drive_thru,5,16,1.2833333333333334
+Oct 6 – 17,drive_thru,5,22,11.6
+Oct 6 – 17,drive_thru,5,23,42.86666666666667
+Oct 6 – 17,drive_thru,5,24,1.7166666666666666
+Oct 6 – 17,drive_thru,6,12,9.0
+Oct 6 – 17,drive_thru,6,13,60.0
+Oct 6 – 17,drive_thru,6,14,23.1

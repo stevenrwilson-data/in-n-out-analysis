@@ -1,0 +1,7 @@
+schedule,mode,supported_hour_contribution,full_day_estimate,bootstrap_low,bootstrap_high,complete_bootstrap_fraction,preliminary_hour_cells,missing_hour_cells
+10 AM to 1 AM,drive_thru,786.9668133543852,786.9668133543852,,,0.8106666666666666,1,
+10 AM to 1 AM,counter,606.2591406000749,,,,0.0,1,counter 10 AM
+10 AM to 1 AM,combined,1393.2259539544605,,,,0.0,2,counter 10 AM
+10 AM to 1:30 AM,drive_thru,786.9668133543852,,,,0.0,2,drive_thru 1 AM
+10 AM to 1:30 AM,counter,606.2591406000749,,,,0.0,2,counter 10 AM; counter 1 AM
+10 AM to 1:30 AM,combined,1393.2259539544605,,,,0.0,4,counter 10 AM; drive_thru 1 AM; counter 1 AM
